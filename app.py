@@ -8,7 +8,8 @@ st.set_page_config(page_title="📨 Spam Detection", page_icon="✉️", layout=
 # ---- Load model components ----
 @st.cache_resource
 def load_models():
-    base = Path("model")  # folder where your files are
+    base = Path(__file__).parent / "model"
+ # folder where your files are
     vectorizer = joblib.load(base / "vetcortize.pkl")   # ✅ load correct vectorizer
     model = joblib.load(base / "best_model.pkl")        # ✅ load model
     try:
